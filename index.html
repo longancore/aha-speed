@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>欢愉队阿哈配速计算器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">崩坏：星穹铁道</p>
+            <h1>欢愉队阿哈配速计算器</h1>
+          </div>
+          <div class="mode-switch" aria-label="轮次模式">
+            <button class="mode-button active" type="button" data-mode="normal">普通轮次</button>
+            <button class="mode-button" type="button" data-mode="arbitration">异象仲裁</button>
+          </div>
+        </header>
+
+        <section class="team-grid" id="teamGrid" aria-label="欢愉角色配置"></section>
+      </section>
+
+      <aside class="result-panel" aria-label="计算结果">
+        <section class="result-block primary-result">
+          <div>
+            <p class="eyebrow">阿哈速度</p>
+            <strong id="ahaSpeed">80.00</strong>
+          </div>
+          <div>
+            <p class="eyebrow">参与计算</p>
+            <strong id="participantTotal">0 人</strong>
+          </div>
+        </section>
+
+        <section class="result-block">
+          <div class="section-title">
+            <h2>额外局内速度加成</h2>
+            <span>统一作用于行动轴</span>
+          </div>
+          <div class="buff-grid" id="buffGrid">
+            <label class="check-row">
+              <input type="checkbox" data-buff="yaoguangE2" />
+              <span>爻光 E2：全队速度 +12%</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-buff="hyacineE2" />
+              <span>风堇 E2：触发后速度 +30%</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-buff="ruanMei" />
+              <span>阮梅天赋：队友速度 +10%</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-buff="huohuoE1" />
+              <span>藿藿 E1：全队速度 +12%</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-buff="astaUlt" />
+              <span>艾丝妲终结技：全队速度 +57</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="result-block">
+          <div class="section-title">
+            <h2>速度贡献</h2>
+            <span id="participantCount">0 / 4</span>
+          </div>
+          <ol class="contribution-list" id="contributionList"></ol>
+        </section>
+
+        <section class="result-block">
+          <div class="section-title">
+            <h2>行动轴</h2>
+            <span id="modeHint">普通模式</span>
+          </div>
+          <div class="timeline-controls">
+            <label for="timelineRange">显示到第几轮</label>
+            <select id="timelineRange">
+              <option value="1">首轮</option>
+              <option value="2">前2轮</option>
+              <option value="3" selected>前3轮</option>
+              <option value="4">前4轮</option>
+              <option value="5">前5轮</option>
+            </select>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
